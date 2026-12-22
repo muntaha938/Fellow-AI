@@ -1,0 +1,36 @@
+name: Publish demo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: FELLOW
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Fix image paths for GitHub Pages
+        run: |
+          grep -rlE "[\"'\`]/(fellow|events|templates)/" src | xargs sed -i -E "s#([\"'\`])/(fellow|events|templates)/#\1/Fellow-AI/\2/#g"
+      - run: npx vite build --mode demo --base=/Fellow-AI/
+        env:
+          NODE_ENV: development
+          VITE_DEMO_OTP: "true"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: FELLOW/dist
+      - id: deploy
+        uses: actions/deploy-pages@v4
