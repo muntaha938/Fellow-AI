@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {logicUnlockedEvent,withLogicUnlocked} from '../src/data/logicUnlocked.js';
+assert.match(logicUnlockedEvent.date,/Tuesday, 22 December 2026.*11 AM – 1 PM/);
+assert.match(logicUnlockedEvent.details,/Monday at 3 PM/);
+assert.match(logicUnlockedEvent.details,/Attendance is mandatory/);
+assert.match(logicUnlockedEvent.details,/e-certificate/);
+assert.equal(logicUnlockedEvent.registrationMode,'none');
+assert.ok(fs.statSync(new URL('../public'+logicUnlockedEvent.image,import.meta.url)).size>0);
+const original={carouselEvents:[{id:'custom'}],other:'preserved'};
+const migrated=withLogicUnlocked(original);
+assert.equal(migrated.carouselEvents[0].id,logicUnlockedEvent.id);
+assert.equal(migrated.carouselEvents[1].id,'custom');
+assert.equal(migrated.other,'preserved');
+assert.equal(withLogicUnlocked(migrated),migrated);
+const deleted={...migrated,carouselEvents:[]};
+assert.equal(withLogicUnlocked(deleted),deleted);
+console.log('PASS: correct exhibition dates, locally bundled poster, no duplicate, custom announcements retained.');

@@ -1,0 +1,81 @@
+/* FELLOW auth: dark glass login + opening animation. All classes are prefixed fa- so nothing leaks into the app. */
+.fa-stage{position:fixed;inset:0;z-index:3000;overflow-x:hidden;overflow-y:auto;color:#F5F0E6;font-family:Inter,system-ui,sans-serif}
+.fa-bg{position:fixed;inset:0;background:#121214;overflow:hidden}
+.fa-flow{position:relative;box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:90px 20px 60px}
+.fa-fx{position:absolute;left:0;top:0;display:block}
+.fa-glow{position:absolute;border-radius:50%;pointer-events:none}
+.fa-glow.a{left:-10%;bottom:-25%;width:60%;height:70%;background:radial-gradient(circle,rgba(150,150,158,.22),rgba(150,150,158,0) 65%);animation:fa-glowdrift 14s ease-in-out infinite alternate}
+.fa-glow.b{right:-12%;top:-30%;width:55%;height:70%;background:radial-gradient(circle,rgba(245,240,230,.12),rgba(245,240,230,0) 65%);animation:fa-breathe 9s ease-in-out infinite}
+@keyframes fa-glowdrift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(90px,-70px) scale(1.3)}}
+@keyframes fa-breathe{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes fa-rise{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes fa-spin{to{transform:rotate(360deg)}}
+@keyframes fa-swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* wordmark slot (the glass image lands exactly on this; the text is only a fallback) */
+.fa-mk{position:relative;text-align:center;pointer-events:none}
+.fa-wordmark{display:inline-block;padding:.1em .3em .32em .38em;font:600 clamp(72px,9vw,120px)/1.05 'Dancing Script',cursive;letter-spacing:1px;background:linear-gradient(100deg,rgba(255,255,255,.55) 0%,rgba(245,240,230,.98) 22%,rgba(255,255,255,.5) 42%,rgba(245,240,230,.95) 64%,rgba(255,255,255,.55) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 22px rgba(235,240,255,.16));opacity:0}
+
+/* bouncing ball next to the w */
+@keyframes fa-hop{
+0%{top:30%;animation-timing-function:cubic-bezier(.5,0,.9,.4)}
+17%{top:72%;transform:translate(-50%,-50%) scale(1.25,.8);animation-timing-function:cubic-bezier(.1,.6,.4,1)}
+19%{transform:translate(-50%,-50%) scale(1,1)}
+36%{top:46%;animation-timing-function:cubic-bezier(.5,0,.9,.4)}
+52%{top:72%;transform:translate(-50%,-50%) scale(1.2,.85);animation-timing-function:cubic-bezier(.1,.6,.4,1)}
+54%{transform:translate(-50%,-50%) scale(1,1)}
+66%{top:58%;animation-timing-function:cubic-bezier(.5,0,.9,.4)}
+77%{top:72%;transform:translate(-50%,-50%) scale(1.12,.9);animation-timing-function:cubic-bezier(.1,.6,.4,1)}
+79%{transform:translate(-50%,-50%) scale(1,1)}
+86%{top:66%;animation-timing-function:cubic-bezier(.5,0,.9,.4)}
+92%{top:72%}
+100%{top:72%}}
+.fa-ballbox{position:absolute;z-index:45;pointer-events:none;opacity:0;transition:opacity .9s ease}
+.fa-ball{position:absolute;left:97%;top:72%;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#FFC08F,#E8793A 65%);box-shadow:0 0 8px 2px rgba(232,121,58,.65),0 0 22px 6px rgba(232,121,58,.28);animation:fa-hop 2.6s linear infinite}
+
+/* card */
+.fa-card{position:relative;width:100%;max-width:440px;border-radius:28px;padding:1px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 80px rgba(232,121,58,.12);animation:fa-rise 1.1s .35s cubic-bezier(.2,.8,.2,1) both}
+.fa-stage.fa-pre .fa-card{animation:none !important;opacity:0 !important}
+.fa-rim{position:absolute;left:50%;top:50%;width:200%;aspect-ratio:1/1;margin:-100% 0 0 -100%;background:conic-gradient(from 0deg,rgba(255,255,255,.08) 0deg,rgba(190,190,196,.9) 55deg,rgba(255,255,255,.08) 120deg,rgba(255,255,255,.08) 200deg,rgba(245,240,230,.7) 250deg,rgba(255,255,255,.08) 310deg);animation:fa-spin 7s linear infinite}
+.fa-glass{position:relative;box-sizing:border-box;padding:32px 30px;border-radius:27px;background:linear-gradient(160deg,rgba(40,40,44,.72),rgba(22,22,25,.78));backdrop-filter:blur(28px) saturate(1.5);-webkit-backdrop-filter:blur(28px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.fa-body{box-sizing:border-box;overflow:hidden;padding:10px;margin:-10px;transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.fa-inner{animation:fa-swap .35s ease both}
+.fa-col{display:flex;flex-direction:column}
+.fa-h2{margin:0 0 6px;font:400 36px/1.1 'Instrument Serif',Georgia,serif;color:#F5F0E6}
+.fa-p{margin:0;font:400 14px/1.5 Inter,system-ui,sans-serif;color:#C4BEB3}
+.fa-lbl{display:block;margin:0 0 8px;font:500 12px Inter,system-ui,sans-serif;letter-spacing:.02em;color:#C4BEB3}
+.fa-fld{width:100%;box-sizing:border-box;height:50px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#F5F0E6;font:400 15px Inter,system-ui,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.fa-fld::placeholder{color:#9A958C}
+.fa-fld:focus{border-color:rgba(232,121,58,.85);background:rgba(255,255,255,.1);box-shadow:0 0 0 4px rgba(232,121,58,.18),0 0 32px rgba(232,121,58,.25)}
+select.fa-fld option{color:#232326}
+.fa-cta{height:52px;border-radius:999px;border:0;background:#F5F0E6;color:#232326;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 34px rgba(232,121,58,.35),inset 0 1px 0 #fff;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.fa-cta:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(232,121,58,.55),inset 0 1px 0 #fff}
+.fa-ghost{background:none;border:0;color:#C4BEB3;font:500 13px Inter,system-ui,sans-serif;cursor:pointer;padding:10px;min-height:44px;transition:color .2s}
+.fa-ghost:hover{color:#fff}
+.fa-tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(0,0,0,.4);margin-bottom:26px}
+.fa-tab{flex:1;height:42px;border:0;border-radius:999px;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;transition:all .3s cubic-bezier(.2,.8,.2,1);background:transparent;color:#C4BEB3}
+.fa-tab.on{background:#F5F0E6;color:#232326;box-shadow:0 4px 18px rgba(232,121,58,.4)}
+.fa-chip{padding:6px 12px;border-radius:999px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer;border:1px solid rgba(255,255,255,.16);background:transparent;color:#C4BEB3;transition:all .2s}
+.fa-chip.on{background:#F5F0E6;color:#232326;border-color:#F5F0E6}
+.fa-err{padding:11px 14px;border-radius:14px;margin-bottom:16px;font:600 13px/1.4 Inter,system-ui,sans-serif;background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.4);color:#FF9BAA;display:flex;gap:8px;align-items:flex-start}
+.fa-demo{font:400 11.5px/1.6 Inter,system-ui,sans-serif;color:#9A958C;padding:12px;border-radius:14px;border:1px dashed rgba(255,255,255,.16)}
+.fa-demo strong{color:#C4BEB3}
+
+/* opening */
+.fa-splash{position:absolute;inset:0;z-index:49;background:#121214}
+.fa-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:50;mix-blend-mode:lighten;cursor:pointer}
+.fa-word{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:51;opacity:0;pointer-events:none;will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){.fa-stage *{animation:none !important}}
+.fa-cta:disabled,.fa-ghost:disabled{opacity:.55;cursor:wait}
+
+/* One continuous brand handoff, independent of the scrolling login page. */
+.fa-exiting .fa-rim, .fa-exiting .fa-glow, .fa-exiting .fa-ball { animation-play-state: paused; }
+.fa-exiting .fa-card { pointer-events: none; }
+.fa-logo-flight {
+  position: fixed;
+  z-index: 60;
+  transform-origin: top left;
+  pointer-events: none;
+  will-change: transform;
+}
+.fa-logo-flight img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }

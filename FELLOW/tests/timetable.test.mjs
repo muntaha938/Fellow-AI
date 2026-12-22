@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const {cohorts,classes,students}=JSON.parse(fs.readFileSync(new URL('../src/data/timetableData.json',import.meta.url)));
+assert.equal(students.length,0);
+assert.equal(cohorts.filter(c=>c.available).length,6);
+assert.equal(classes.length,50);
+for(const [key,expected] of [['ESSEX-AI-Y1-FA26',10],['HND-CS-Y1-FA26',8],['BTEC-L3-AI-Y1-FA26',8],['ESSEX-AI-Y2-FA26',10],['HND-CS-Y2-FA26',6],['UOL-CS-Y2-FA26',8],['UOL-CS-Y1-FA26',0]])assert.equal(classes.filter(c=>c.cohortId===key).length,expected);
+assert.equal(new Set(classes.map(c=>c.cohortId+'|'+c.day+'|'+c.period)).size,50);
+assert.equal(new Set(classes.map(c=>c.faculty+'|'+c.day+'|'+c.period)).size,50);
+assert.equal(new Set(classes.map(c=>c.faculty)).size,6);
+console.log('PASS: official cohort counts, six lecturers, unique cohort and faculty periods, empty student roster.');
